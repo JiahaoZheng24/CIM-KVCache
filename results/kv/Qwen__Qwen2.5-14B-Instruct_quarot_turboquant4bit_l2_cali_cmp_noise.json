@@ -1,0 +1,221 @@
+{
+  "experiment": {
+    "date": "2026-07-04 20:20",
+    "model_id": "Qwen/Qwen2.5-14B-Instruct",
+    "model_params_B": 14.77,
+    "gpu": "NVIDIA H200",
+    "num_runs": 1,
+    "kv_backbone_method": "quarot",
+    "backbone_w_noise_pct": 2.0,
+    "kv_noise_method": "turboquant",
+    "kv_quant_bits": 4,
+    "kv_noise_sweep": [
+      0.0
+    ],
+    "noise_model": "uniform",
+    "device": "RRAM1",
+    "noise_location": "kv",
+    "tq_normalize": "l2",
+    "tq_codebook": "calibrated",
+    "tq_xbar_dac_bits": 0,
+    "tq_xbar_accum_noise": 0.0,
+    "tq_dist_diagnostic": {
+      "normalize": "l2",
+      "codebook_mode": "calibrated",
+      "K": {
+        "std": 0.9999972581863403,
+        "excess_kurtosis": -0.17209887504577637,
+        "kl_to_theory": 0.0005843809922225773
+      },
+      "V": {
+        "std": 0.9999954700469971,
+        "excess_kurtosis": 1.6911444664001465,
+        "kl_to_theory": 0.014280781149864197
+      }
+    },
+    "storage_overhead": {
+      "method": "turboquant_half",
+      "payload_bits": 512,
+      "bits": 4,
+      "head_dim": 128,
+      "meta_bits": 16,
+      "k_calibration": "data-free (zero)",
+      "notes": "L2 norm only; K theoretical codebook, V one offline table",
+      "overhead_pct": 3.1
+    }
+  },
+  "kv_noise": {
+    "0.000pct": {
+      "lmeval": {
+        "arc_challenge": {
+          "mean": 63.23,
+          "std": 0.0,
+          "raw": [
+            63.23
+          ]
+        }
+      },
+      "wikitext_ppl": {
+        "mean": 9.8455,
+        "std": 0.0
+      },
+      "niah": {
+        "4096": {
+          "accuracy_mean": 90.0,
+          "accuracy_std": 0.0,
+          "count": 20
+        },
+        "8192": {
+          "accuracy_mean": 95.0,
+          "accuracy_std": 0.0,
+          "count": 20
+        },
+        "16384": {
+          "accuracy_mean": 95.0,
+          "accuracy_std": 0.0,
+          "count": 20
+        },
+        "32768": {
+          "accuracy_mean": 85.0,
+          "accuracy_std": 0.0,
+          "count": 20
+        }
+      },
+      "ruler": {
+        "niah_multikey": {
+          "4096": {
+            "accuracy_mean": 92.0,
+            "accuracy_std": 0.0,
+            "accuracy_raw": [
+              92.0
+            ],
+            "count": 50
+          },
+          "8192": {
+            "accuracy_mean": 92.0,
+            "accuracy_std": 0.0,
+            "accuracy_raw": [
+              92.0
+            ],
+            "count": 50
+          },
+          "16384": {
+            "accuracy_mean": 80.0,
+            "accuracy_std": 0.0,
+            "accuracy_raw": [
+              80.0
+            ],
+            "count": 50
+          },
+          "32768": {
+            "accuracy_mean": 62.0,
+            "accuracy_std": 0.0,
+            "accuracy_raw": [
+              62.0
+            ],
+            "count": 50
+          }
+        },
+        "niah_multivalue": {
+          "4096": {
+            "accuracy_mean": 86.0,
+            "accuracy_std": 0.0,
+            "accuracy_raw": [
+              86.0
+            ],
+            "count": 50
+          },
+          "8192": {
+            "accuracy_mean": 77.5,
+            "accuracy_std": 0.0,
+            "accuracy_raw": [
+              77.5
+            ],
+            "count": 50
+          },
+          "16384": {
+            "accuracy_mean": 68.5,
+            "accuracy_std": 0.0,
+            "accuracy_raw": [
+              68.5
+            ],
+            "count": 50
+          },
+          "32768": {
+            "accuracy_mean": 63.5,
+            "accuracy_std": 0.0,
+            "accuracy_raw": [
+              63.5
+            ],
+            "count": 50
+          }
+        }
+      },
+      "longbench": {
+        "narrativeqa": {
+          "f1_mean": 8.81,
+          "f1_std": 0.0,
+          "f1_raw": [
+            8.81
+          ],
+          "count": 50
+        },
+        "qasper": {
+          "f1_mean": 12.46,
+          "f1_std": 0.0,
+          "f1_raw": [
+            12.46
+          ],
+          "count": 50
+        },
+        "hotpotqa": {
+          "f1_mean": 10.32,
+          "f1_std": 0.0,
+          "f1_raw": [
+            10.32
+          ],
+          "count": 50
+        },
+        "gov_report": {
+          "rouge_l_mean": 20.47,
+          "rouge_l_std": 0.0,
+          "rouge_l_raw": [
+            20.47
+          ],
+          "count": 50
+        },
+        "avg_f1": {
+          "mean": 10.53,
+          "std": 0.0,
+          "raw": [
+            10.53
+          ]
+        }
+      },
+      "generation": {
+        "rouge_l": {
+          "mean": 27.05,
+          "std": 0.0,
+          "raw": [
+            27.05
+          ]
+        },
+        "bleu": {
+          "mean": 5.89,
+          "std": 0.0,
+          "raw": [
+            5.89
+          ]
+        },
+        "count": 50
+      },
+      "latency_sec": {
+        "mean": 8880.1,
+        "std": 0.0
+      },
+      "peak_memory_GB": {
+        "max": 56.287
+      }
+    }
+  }
+}

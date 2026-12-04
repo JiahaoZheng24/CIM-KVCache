@@ -1,0 +1,307 @@
+{
+  "experiment": {
+    "date": "2026-08-11 21:26",
+    "model_id": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_params_B": 8.03,
+    "gpu": "NVIDIA H200",
+    "num_runs": 3,
+    "kv_backbone_method": "quarot",
+    "backbone_w_noise_pct": 2.0,
+    "kv_noise_method": "kivi_faithful",
+    "kv_quant_bits": 4,
+    "kv_noise_sweep": [
+      0.01,
+      0.02,
+      0.03,
+      0.04,
+      0.05
+    ],
+    "noise_model": "uniform",
+    "device": "RRAM1",
+    "noise_location": "kv",
+    "storage_overhead": {
+      "method": "kivi",
+      "payload_bits": 512,
+      "bits": 4,
+      "head_dim": 128,
+      "meta_bits_k": 128.0,
+      "meta_bits_v": 128,
+      "meta_bits": 128.0,
+      "residual_fp16_tokens": 128,
+      "notes": "asymmetric INT4, group_size=32; stores scale+zero-point per group (K token-grouped, V channel-grouped) + 128 recent tokens fp16",
+      "overhead_pct": 25.0
+    }
+  },
+  "kv_noise": {
+    "1.000pct": {
+      "lmeval": {
+        "arc_challenge": {
+          "mean": 56.91,
+          "std": 0.44,
+          "raw": [
+            56.31,
+            57.34,
+            57.08
+          ]
+        }
+      },
+      "ruler": {
+        "niah_multivalue": {
+          "4096": {
+            "accuracy_mean": 100.0,
+            "accuracy_std": 0.0,
+            "accuracy_raw": [
+              100.0,
+              100.0,
+              100.0
+            ],
+            "count": 50
+          },
+          "8192": {
+            "accuracy_mean": 98.67,
+            "accuracy_std": 0.47,
+            "accuracy_raw": [
+              99.0,
+              99.0,
+              98.0
+            ],
+            "count": 50
+          },
+          "16384": {
+            "accuracy_mean": 99.0,
+            "accuracy_std": 0.41,
+            "accuracy_raw": [
+              99.0,
+              98.5,
+              99.5
+            ],
+            "count": 50
+          }
+        }
+      },
+      "latency_sec": {
+        "mean": 824.3,
+        "std": 7.8
+      },
+      "peak_memory_GB": {
+        "max": 23.016
+      }
+    },
+    "2.000pct": {
+      "lmeval": {
+        "arc_challenge": {
+          "mean": 56.09,
+          "std": 0.11,
+          "raw": [
+            56.06,
+            56.23,
+            55.97
+          ]
+        }
+      },
+      "ruler": {
+        "niah_multivalue": {
+          "4096": {
+            "accuracy_mean": 100.0,
+            "accuracy_std": 0.0,
+            "accuracy_raw": [
+              100.0,
+              100.0,
+              100.0
+            ],
+            "count": 50
+          },
+          "8192": {
+            "accuracy_mean": 99.0,
+            "accuracy_std": 0.0,
+            "accuracy_raw": [
+              99.0,
+              99.0,
+              99.0
+            ],
+            "count": 50
+          },
+          "16384": {
+            "accuracy_mean": 99.33,
+            "accuracy_std": 0.24,
+            "accuracy_raw": [
+              99.5,
+              99.5,
+              99.0
+            ],
+            "count": 50
+          }
+        }
+      },
+      "latency_sec": {
+        "mean": 814.0,
+        "std": 1.6
+      },
+      "peak_memory_GB": {
+        "max": 23.016
+      }
+    },
+    "3.000pct": {
+      "lmeval": {
+        "arc_challenge": {
+          "mean": 56.06,
+          "std": 0.69,
+          "raw": [
+            56.31,
+            56.74,
+            55.12
+          ]
+        }
+      },
+      "ruler": {
+        "niah_multivalue": {
+          "4096": {
+            "accuracy_mean": 100.0,
+            "accuracy_std": 0.0,
+            "accuracy_raw": [
+              100.0,
+              100.0,
+              100.0
+            ],
+            "count": 50
+          },
+          "8192": {
+            "accuracy_mean": 97.0,
+            "accuracy_std": 0.41,
+            "accuracy_raw": [
+              97.0,
+              96.5,
+              97.5
+            ],
+            "count": 50
+          },
+          "16384": {
+            "accuracy_mean": 99.17,
+            "accuracy_std": 0.24,
+            "accuracy_raw": [
+              99.5,
+              99.0,
+              99.0
+            ],
+            "count": 50
+          }
+        }
+      },
+      "latency_sec": {
+        "mean": 807.6,
+        "std": 0.7
+      },
+      "peak_memory_GB": {
+        "max": 23.016
+      }
+    },
+    "4.000pct": {
+      "lmeval": {
+        "arc_challenge": {
+          "mean": 56.03,
+          "std": 0.16,
+          "raw": [
+            56.14,
+            56.14,
+            55.8
+          ]
+        }
+      },
+      "ruler": {
+        "niah_multivalue": {
+          "4096": {
+            "accuracy_mean": 99.67,
+            "accuracy_std": 0.47,
+            "accuracy_raw": [
+              100.0,
+              99.0,
+              100.0
+            ],
+            "count": 50
+          },
+          "8192": {
+            "accuracy_mean": 97.0,
+            "accuracy_std": 1.22,
+            "accuracy_raw": [
+              98.5,
+              95.5,
+              97.0
+            ],
+            "count": 50
+          },
+          "16384": {
+            "accuracy_mean": 99.17,
+            "accuracy_std": 0.47,
+            "accuracy_raw": [
+              99.5,
+              98.5,
+              99.5
+            ],
+            "count": 50
+          }
+        }
+      },
+      "latency_sec": {
+        "mean": 806.2,
+        "std": 3.3
+      },
+      "peak_memory_GB": {
+        "max": 23.016
+      }
+    },
+    "5.000pct": {
+      "lmeval": {
+        "arc_challenge": {
+          "mean": 55.63,
+          "std": 0.69,
+          "raw": [
+            56.57,
+            55.38,
+            54.95
+          ]
+        }
+      },
+      "ruler": {
+        "niah_multivalue": {
+          "4096": {
+            "accuracy_mean": 99.17,
+            "accuracy_std": 0.62,
+            "accuracy_raw": [
+              100.0,
+              99.0,
+              98.5
+            ],
+            "count": 50
+          },
+          "8192": {
+            "accuracy_mean": 97.17,
+            "accuracy_std": 1.03,
+            "accuracy_raw": [
+              98.5,
+              96.0,
+              97.0
+            ],
+            "count": 50
+          },
+          "16384": {
+            "accuracy_mean": 97.33,
+            "accuracy_std": 1.03,
+            "accuracy_raw": [
+              97.5,
+              98.5,
+              96.0
+            ],
+            "count": 50
+          }
+        }
+      },
+      "latency_sec": {
+        "mean": 806.9,
+        "std": 0.3
+      },
+      "peak_memory_GB": {
+        "max": 23.016
+      }
+    }
+  }
+}

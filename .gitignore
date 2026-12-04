@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# third-party code cloned during setup
+QuaRot/
+SpinQuant/
+spinquant_R/
+
+# editor and OS files
+.idea/
+.vscode/
+.DS_Store

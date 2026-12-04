@@ -1,0 +1,223 @@
+{
+  "experiment": {
+    "date": "2026-07-02 06:58",
+    "model_id": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_params_B": 8.03,
+    "gpu": "NVIDIA H200",
+    "num_runs": 3,
+    "kv_backbone_method": "quarot",
+    "backbone_w_noise_pct": 2.0,
+    "kv_noise_method": "turboquant",
+    "kv_quant_bits": 4,
+    "kv_noise_sweep": [
+      0.01,
+      0.02,
+      0.03,
+      0.04,
+      0.05
+    ],
+    "noise_model": "uniform",
+    "device": "RRAM1",
+    "noise_location": "kv",
+    "tq_normalize": "l2",
+    "tq_codebook": "half",
+    "tq_xbar_dac_bits": 0,
+    "tq_xbar_accum_noise": 0.0,
+    "tq_dist_diagnostic": {
+      "normalize": "l2",
+      "codebook_mode": "half",
+      "K": {
+        "std": 1.0,
+        "excess_kurtosis": -0.1612074375152588,
+        "kl_to_theory": 0.0004993267939426005
+      },
+      "V": {
+        "std": 0.9999998807907104,
+        "excess_kurtosis": 2.184868335723877,
+        "kl_to_theory": 0.012643647380173206
+      }
+    },
+    "storage_overhead": {
+      "method": "turboquant_half",
+      "payload_bits": 512,
+      "bits": 4,
+      "head_dim": 128,
+      "meta_bits": 16,
+      "k_calibration": "data-free (zero)",
+      "notes": "L2 norm only; K theoretical codebook, V one offline table",
+      "overhead_pct": 3.1
+    }
+  },
+  "kv_noise": {
+    "1.000pct": {
+      "lmeval": {
+        "arc_challenge": {
+          "mean": 53.67,
+          "std": 0.44,
+          "raw": [
+            54.27,
+            53.24,
+            53.5
+          ]
+        }
+      },
+      "ruler": {
+        "niah_multivalue": {
+          "32768": {
+            "accuracy_mean": 98.5,
+            "accuracy_std": 0.71,
+            "accuracy_raw": [
+              99.0,
+              97.5,
+              99.0
+            ],
+            "count": 50
+          }
+        }
+      },
+      "latency_sec": {
+        "mean": 719.2,
+        "std": 2.8
+      },
+      "peak_memory_GB": {
+        "max": 29.937
+      }
+    },
+    "2.000pct": {
+      "lmeval": {
+        "arc_challenge": {
+          "mean": 53.75,
+          "std": 0.59,
+          "raw": [
+            53.67,
+            53.07,
+            54.52
+          ]
+        }
+      },
+      "ruler": {
+        "niah_multivalue": {
+          "32768": {
+            "accuracy_mean": 98.33,
+            "accuracy_std": 0.62,
+            "accuracy_raw": [
+              97.5,
+              99.0,
+              98.5
+            ],
+            "count": 50
+          }
+        }
+      },
+      "latency_sec": {
+        "mean": 711.6,
+        "std": 3.3
+      },
+      "peak_memory_GB": {
+        "max": 29.937
+      }
+    },
+    "3.000pct": {
+      "lmeval": {
+        "arc_challenge": {
+          "mean": 52.9,
+          "std": 0.55,
+          "raw": [
+            52.56,
+            53.67,
+            52.47
+          ]
+        }
+      },
+      "ruler": {
+        "niah_multivalue": {
+          "32768": {
+            "accuracy_mean": 96.83,
+            "accuracy_std": 1.03,
+            "accuracy_raw": [
+              95.5,
+              97.0,
+              98.0
+            ],
+            "count": 50
+          }
+        }
+      },
+      "latency_sec": {
+        "mean": 716.0,
+        "std": 3.5
+      },
+      "peak_memory_GB": {
+        "max": 29.937
+      }
+    },
+    "4.000pct": {
+      "lmeval": {
+        "arc_challenge": {
+          "mean": 51.39,
+          "std": 0.41,
+          "raw": [
+            51.02,
+            51.19,
+            51.96
+          ]
+        }
+      },
+      "ruler": {
+        "niah_multivalue": {
+          "32768": {
+            "accuracy_mean": 95.17,
+            "accuracy_std": 0.94,
+            "accuracy_raw": [
+              94.5,
+              94.5,
+              96.5
+            ],
+            "count": 50
+          }
+        }
+      },
+      "latency_sec": {
+        "mean": 705.3,
+        "std": 5.7
+      },
+      "peak_memory_GB": {
+        "max": 29.937
+      }
+    },
+    "5.000pct": {
+      "lmeval": {
+        "arc_challenge": {
+          "mean": 50.43,
+          "std": 0.46,
+          "raw": [
+            50.51,
+            50.94,
+            49.83
+          ]
+        }
+      },
+      "ruler": {
+        "niah_multivalue": {
+          "32768": {
+            "accuracy_mean": 89.0,
+            "accuracy_std": 0.82,
+            "accuracy_raw": [
+              88.0,
+              89.0,
+              90.0
+            ],
+            "count": 50
+          }
+        }
+      },
+      "latency_sec": {
+        "mean": 710.4,
+        "std": 0.9
+      },
+      "peak_memory_GB": {
+        "max": 29.937
+      }
+    }
+  }
+}

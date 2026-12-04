@@ -1,0 +1,21 @@
+# Python 3.10. Install PyTorch first (the paper used torch 2.6.0 with CUDA 12),
+# then: pip install -r requirements.txt
+# fast-hadamard-transform and QuaRot are installed separately (see README.md).
+transformers==4.46.0
+tokenizers==0.20.3
+accelerate==1.13.0
+datasets==4.6.1
+huggingface_hub==0.36.2
+safetensors==0.7.0
+sentencepiece==0.2.1
+protobuf==5.28.3
+lm_eval==0.4.11
+evaluate==0.4.6
+rouge_score==0.1.2
+sacrebleu==2.6.0
+nltk==3.9.3
+numpy==2.2.6
+scipy==1.15.2
+scikit-learn==1.7.2
+pandas==2.3.3
+matplotlib==3.10.8
