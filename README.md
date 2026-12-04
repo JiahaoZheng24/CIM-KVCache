@@ -227,12 +227,14 @@ Each run writes `results/kv/<model>_quarot_<method><bits>bit<tags>_noise.json`. 
 ## Citation
 
 ```bibtex
-@inproceedings{zheng2026interface,
-  title     = {Interface-Aware {KV} Cache Quantization for Dense On-Chip {NVM} in Long-Context {LLM} Decoding},
-  author    = {Zheng, Jiahao and Qin, Yifan and Hu, Xiaobo Sharon and Shi, Yiyu},
-  booktitle = {Proceedings of the IEEE/ACM International Conference on Computer-Aided Design (ICCAD)},
-  year      = {2026},
-  doi       = {10.1145/3831252.3845860}
+@misc{zheng2026interface,
+  title         = {Interface-Aware {KV} Cache Quantization for Dense On-Chip {NVM} in Long-Context {LLM} Decoding},
+  author        = {Zheng, Jiahao and Qin, Yifan and Hu, Xiaobo Sharon and Shi, Yiyu},
+  year          = {2026},
+  eprint        = {2609.05764},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.AR},
+  url           = {https://arxiv.org/abs/2609.05764}
 }
 ```
 
